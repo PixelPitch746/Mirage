@@ -1,0 +1,5 @@
+{
+  "name": "Mirage",
+  "description": "Reimagine your space with AI-powered interior design suggestions, interactive comparisons, and personalized shopping recommendations.",
+  "requestFramePermissions": ["camera"]
+}

@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user information and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique Firebase Auth ID." },
+        "displayName": { "type": "string", "description": "The user's display name." },
+        "email": { "type": "string", "description": "The user's email address." },
+        "photoURL": { "type": "string", "description": "The user's profile picture URL." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the profile was created." }
+      },
+      "required": ["uid", "email"]
+    },
+    "DesignHistory": {
+      "title": "Design History",
+      "description": "Stores a record of a user's interior design generation.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The owner's UID." },
+        "originalImage": { "type": "string", "description": "Base64 or URL of the original image." },
+        "generatedImage": { "type": "string", "description": "Base64 or URL of the generated image." },
+        "style": { "type": "string" },
+        "roomType": { "type": "string" },
+        "colorScheme": { "type": "string" },
+        "budget": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "originalImage", "generatedImage", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Private user profile data."
+    },
+    "/users/{userId}/designs/{designId}": {
+      "schema": "DesignHistory",
+      "description": "User's individual design history records."
+    }
+  }
+}
